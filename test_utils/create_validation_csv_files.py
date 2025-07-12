@@ -13,6 +13,7 @@ from prepline_sec_filings.fetch import archive_url
 from prepline_sec_filings.sections import SECTIONS_10K, SECTIONS_10Q, SECTIONS_S1
 from prepline_sec_filings.sec_document import SECDocument
 from unstructured_api_tools.pipelines.api_conventions import get_pipeline_path
+from security import safe_command
 
 
 SEC_DOCS_DIR = os.environ.get("SEC_DOCS_DIR")
@@ -40,7 +41,7 @@ def _fetch_response_from_api_curl(sec_doc_filename):
         "-F",
         "section=_ALL",
     ]
-    proc = subprocess.run(command, capture_output=True)
+    proc = safe_command.run(subprocess.run, command, capture_output=True)
 
     resp_data = {}
     if proc.returncode != 0:
